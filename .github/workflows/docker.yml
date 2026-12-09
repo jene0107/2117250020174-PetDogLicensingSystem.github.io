@@ -1,0 +1,10 @@
+name: Docker Push
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "${{ secrets.DOCKER_TOKEN }}" | docker login -u jene0107 --password-stdin
+      - run: docker build -t jene0107/pet-dog-licensing:latest .
+      - run: docker push jene0107/pet-dog-licensing:latest
